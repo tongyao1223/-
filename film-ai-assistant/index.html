@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影视拍摄 AI 智能助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🎬</span>
+                <h1>影视拍摄 AI 智能助手</h1>
+            </div>
+            <nav class="tab-nav">
+                <button class="tab-btn active" data-tab="script">📝 剧本分析</button>
+                <button class="tab-btn" data-tab="shotlist">🎥 分镜生成</button>
+                <button class="tab-btn" data-tab="storyboard">🎨 故事板</button>
+                <button class="tab-btn" data-tab="schedule">📅 拍摄计划</button>
+                <button class="tab-btn" data-tab="location">📍 场地管理</button>
+                <button class="tab-btn" data-tab="crew">👥 剧组管理</button>
+            </nav>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+
+            <!-- 剧本分析模块 -->
+            <section id="script" class="tab-content active">
+                <div class="module-header">
+                    <h2>📝 AI 剧本分析</h2>
+                    <p>上传或粘贴剧本，AI 自动分析场景、角色、道具、拍摄需求</p>
+                </div>
+                <div class="script-workspace">
+                    <div class="input-panel">
+                        <div class="input-tabs">
+                            <button class="input-tab active" data-input="paste">粘贴文本</button>
+                            <button class="input-tab" data-input="upload">上传文件</button>
+                            <button class="input-tab" data-input="template">示例模板</button>
+                        </div>
+                        <div class="input-area" id="script-input-area">
+                            <textarea id="script-text" placeholder="在此粘贴剧本内容...&#10;&#10;示例格式：&#10;场景1 外景 白天&#10;人物：李明、王芳&#10;地点：咖啡厅门外&#10;&#10;李明站在咖啡厅门口，犹豫地看着手中的信..."></textarea>
+                            <div class="upload-area" id="script-upload-area" style="display:none;">
+                                <input type="file" id="script-file" accept=".txt,.pdf,.docx,.fountain">
+                                <p>拖拽文件到此处或点击上传</p>
+                                <p class="file-hint">支持 .txt .pdf .docx .fountain 格式</p>
+                            </div>
+                            <div class="template-area" id="template-area" style="display:none;">
+                                <div class="template-cards">
+                                    <div class="template-card" data-template="short">
+                                        <h4>短剧模板</h4>
+                                        <p>适合短视频/微短剧</p>
+                                    </div>
+                                    <div class="template-card" data-template="feature">
+                                        <h4>长片模板</h4>
+                                        <p>适合电影/网剧</p>
+                                    </div>
+                                    <div class="template-card" data-template="commercial">
+                                        <h4>广告模板</h4>
+                                        <p>适合商业广告片</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="action-bar">
+                            <button class="btn-primary" id="analyze-script-btn">
+                                <span class="btn-icon">🤖</span> AI 分析剧本
+                            </button>
+                            <button class="btn-secondary" id="clear-script-btn">清空</button>
+                        </div>
+                    </div>
+                    <div class="result-panel" id="script-result">
+                        <div class="result-placeholder">
+                            <div class="placeholder-icon">📊</div>
+                            <p>AI 分析结果将显示在这里</p>
+                            <p class="hint">分析内容包括：场景分解、角色分析、道具清单、拍摄建议</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 分镜生成模块 -->
+            <section id="shotlist" class="tab-content">
+                <div class="module-header">
+                    <h2>🎥 AI 分镜脚本生成</h2>
+                    <p>基于剧本内容，AI 自动生成专业分镜脚本</p>
+                </div>
+                <div class="shotlist-workspace">
+                    <div class="shotlist-controls">
+                        <div class="control-group">
+                            <label>选择场景：</label>
+                            <select id="scene-selector">
+                                <option value="">请先分析剧本</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>镜头风格：</label>
+                            <select id="shot-style">
+                                <option value="cinematic">电影感</option>
+                                <option value="tv">电视剧</option>
+                                <option value="commercial">广告片</option>
+                                <option value="documentary">纪录片</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>镜头数量：</label>
+                            <input type="range" id="shot-count" min="5" max="50" value="15">
+                            <span id="shot-count-display">15</span>
+                        </div>
+                        <button class="btn-primary" id="generate-shotlist-btn">
+                            <span class="btn-icon">🎬</span> 生成分镜脚本
+                        </button>
+                    </div>
+                    <div class="shotlist-result" id="shotlist-result">
+                        <div class="result-placeholder">
+                            <div class="placeholder-icon">🎬</div>
+                            <p>分镜脚本将显示在这里</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 故事板模块 -->
+            <section id="storyboard" class="tab-content">
+                <div class="module-header">
+                    <h2>🎨 AI 故事板生成</h2>
+                    <p>AI 生成每个镜头的视觉故事板草图</p>
+                </div>
+                <div class="storyboard-workspace">
+                    <div class="storyboard-controls">
+                        <div class="control-group">
+                            <label>艺术风格：</label>
+                            <select id="art-style">
+                                <option value="sketch">铅笔草图</option>
+                                <option value="storyboard">专业故事板</option>
+                                <option value="anime">动漫风格</option>
+                                <option value="realistic">写实风格</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>生成数量：</label>
+                            <input type="number" id="sb-count" min="1" max="10" value="4">
+                        </div>
+                        <button class="btn-primary" id="generate-storyboard-btn">
+                            <span class="btn-icon">🎨</span> 生成故事板
+                        </button>
+                    </div>
+                    <div class="storyboard-result" id="storyboard-result">
+                        <div class="result-placeholder">
+                            <div class="placeholder-icon">🖼️</div>
+                            <p>故事板图像将显示在这里</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 拍摄计划模块 -->
+            <section id="schedule" class="tab-content">
+                <div class="module-header">
+                    <h2>📅 AI 拍摄计划</h2>
+                    <p>智能生成拍摄日程安排，优化拍摄顺序</p>
+                </div>
+                <div class="schedule-workspace">
+                    <div class="schedule-controls">
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label>开始日期：</label>
+                                <input type="date" id="shoot-start-date">
+                            </div>
+                            <div class="control-group">
+                                <label>拍摄天数：</label>
+                                <input type="number" id="shoot-days" min="1" max="90" value="10">
+                            </div>
+                            <div class="control-group">
+                                <label>每天小时数：</label>
+                                <input type="number" id="hours-per-day" min="4" max="14" value="10">
+                            </div>
+                        </div>
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label>优化策略：</label>
+                                <select id="optimize-strategy">
+                                    <option value="location">按场地优化</option>
+                                    <option value="actor">按演员档期</option>
+                                    <option value="time">按时间效率</option>
+                                    <option value="budget">按预算优化</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="generate-schedule-btn">
+                            <span class="btn-icon">📅</span> 生成拍摄计划
+                        </button>
+                    </div>
+                    <div class="schedule-result" id="schedule-result">
+                        <div class="result-placeholder">
+                            <div class="placeholder-icon">📋</div>
+                            <p>拍摄计划将显示在这里</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 场地管理模块 -->
+            <section id="location" class="tab-content">
+                <div class="module-header">
+                    <h2>📍 场地管理</h2>
+                    <p>管理拍摄场地信息，AI 推荐合适场地</p>
+                </div>
+                <div class="location-workspace">
+                    <div class="location-list-panel">
+                        <div class="panel-header">
+                            <h3>场地列表</h3>
+                            <button class="btn-small" id="add-location-btn">+ 添加场地</button>
+                        </div>
+                        <div class="location-list" id="location-list">
+                            <div class="location-card empty">
+                                <p>暂无场地，点击添加</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="location-detail-panel">
+                        <div class="location-form" id="location-form" style="display:none;">
+                            <h3>场地详情</h3>
+                            <div class="form-group">
+                                <label>场地名称</label>
+                                <input type="text" id="loc-name" placeholder="如：某某咖啡厅">
+                            </div>
+                            <div class="form-group">
+                                <label>场地类型</label>
+                                <select id="loc-type">
+                                    <option value="indoor">室内</option>
+                                    <option value="outdoor">室外</option>
+                                    <option value="studio">摄影棚</option>
+                                    <option value="natural">自然外景</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>地址</label>
+                                <input type="text" id="loc-address" placeholder="详细地址">
+                            </div>
+                            <div class="form-group">
+                                <label>备注</label>
+                                <textarea id="loc-notes" placeholder="场地特点、联系方式等"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-primary" id="save-location-btn">保存</button>
+                                <button class="btn-secondary" id="cancel-location-btn">取消</button>
+                            </div>
+                        </div>
+                        <div class="ai-recommendation" id="ai-recommendation">
+                            <h3>🤖 AI 场地推荐</h3>
+                            <p>基于剧本场景，AI 将推荐合适的拍摄场地</p>
+                            <button class="btn-primary" id="ai-recommend-btn">获取推荐</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 剧组管理模块 -->
+            <section id="crew" class="tab-content">
+                <div class="module-header">
+                    <h2>👥 剧组管理</h2>
+                    <p>管理演员、工作人员信息及档期</p>
+                </div>
+                <div class="crew-workspace">
+                    <div class="crew-tabs">
+                        <button class="crew-tab active" data-crew="actors">演员</button>
+                        <button class="crew-tab" data-crew="crew">工作人员</button>
+                    </div>
+                    <div class="crew-list-panel">
+                        <div class="panel-header">
+                            <h3 id="crew-list-title">演员列表</h3>
+                            <button class="btn-small" id="add-crew-btn">+ 添加</button>
+                        </div>
+                        <div class="crew-list" id="crew-list">
+                            <div class="crew-card empty">
+                                <p>暂无人员，点击添加</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="crew-detail-panel">
+                        <div class="crew-form" id="crew-form" style="display:none;">
+                            <h3>人员详情</h3>
+                            <div class="form-group">
+                                <label>姓名</label>
+                                <input type="text" id="crew-name" placeholder="姓名">
+                            </div>
+                            <div class="form-group">
+                                <label>角色/职位</label>
+                                <input type="text" id="crew-role" placeholder="演员角色或职位">
+                            </div>
+                            <div class="form-group">
+                                <label>联系方式</label>
+                                <input type="text" id="crew-contact" placeholder="电话/微信">
+                            </div>
+                            <div class="form-group">
+                                <label>档期备注</label>
+                                <textarea id="crew-schedule" placeholder="可用时间、注意事项"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-primary" id="save-crew-btn">保存</button>
+                                <button class="btn-secondary" id="cancel-crew-btn">取消</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- AI 助手侧边栏 -->
+        <aside class="ai-sidebar" id="ai-sidebar">
+            <div class="sidebar-header">
+                <h3>🤖 AI 助手</h3>
+                <button class="sidebar-toggle" id="sidebar-toggle">◀</button>
+            </div>
+            <div class="sidebar-content">
+                <div class="ai-chat" id="ai-chat">
+                    <div class="chat-message ai-message">
+                        <p>你好！我是你的 AI 拍摄助手。</p>
+                        <p>我可以帮你：</p>
+                        <ul>
+                            <li>分析剧本内容</li>
+                            <li>生成分镜脚本</li>
+                            <li>制定拍摄计划</li>
+                            <li>推荐拍摄场地</li>
+                            <li>管理剧组人员</li>
+                        </ul>
+                        <p>请选择上方的功能模块开始使用！</p>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <textarea id="ai-chat-input" placeholder="向 AI 助手提问..."></textarea>
+                    <button class="btn-send" id="send-chat-btn">发送</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
